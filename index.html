@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Special Ticket">
+<title>Special Ticket</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{
+    margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#141414;
+    -webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;
+    -webkit-touch-callout:none;touch-action:manipulation;
+  }
+  body{
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI",sans-serif;
+  }
+  .phone{
+    position:relative;width:100%;height:100%;overflow:hidden;
+    background:#fff;display:flex;flex-direction:column;
+  }
+  @media (min-width:520px){
+    .phone{width:400px;height:min(100%,840px);border-radius:40px;
+           box-shadow:0 0 0 7px #262626,0 0 0 8px #3a3a3a,0 26px 60px rgba(0,0,0,.6)}
+  }
+  .app{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff}
+
+  .topbar{
+    display:flex;align-items:center;gap:10px;flex:0 0 auto;
+    padding:calc(env(safe-area-inset-top) + 4px) 16px 10px;
+    background:#fff;border-bottom:1px solid #e4e4de;
+  }
+  .back{
+    width:clamp(36px,5.4dvh,42px);height:clamp(36px,5.4dvh,42px);
+    border-radius:50%;border:0;background:#3b3b3b;display:grid;place-items:center;
+    flex:0 0 auto;padding:0;cursor:pointer;
+  }
+  .back svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .title{flex:1;text-align:center;font-size:clamp(16px,2.4dvh,19px);font-weight:700;color:#2f2f2f;letter-spacing:-.3px}
+  .details{border:0;background:none;font-family:inherit;font-size:clamp(12px,1.75dvh,13.5px);
+           font-weight:600;color:#3b3b3b;padding:0;cursor:pointer;white-space:nowrap}
+
+  .body{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff;padding-top:12px}
+
+  /* фон билета: очень частые тонкие светлые извивы */
+  .card{
+    background-color:#fbfbf9;
+    background-image:url("pattern.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    border-radius:3px;flex:1;min-height:0;display:flex;flex-direction:column;
+    padding:10px;margin:0 22px;overflow:hidden;
+  }
+  .card-head{
+    display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;
+    height:clamp(42px,6.4dvh,58px);padding:0 14px;border-radius:3px;margin:0 10px;
+    background:linear-gradient(90deg,#d6efb7 0%,#c4e7a1 38%,#a9d47f 100%);
+  }
+  .card-head span{font-size:clamp(18px,2.9dvh,25px);font-weight:700;color:#2b2b2b;letter-spacing:-.6px}
+
+  .info{
+    background:#fff;border-radius:3px;margin:10px;flex:0 0 auto;
+    box-shadow:0 0 0 1px #ececE6;overflow:hidden;
+  }
+  .field{padding:clamp(9px,1.8dvh,15px) 16px clamp(10px,2dvh,17px)}
+  .label{font-size:clamp(11px,1.5dvh,12.5px);color:#6d6d6d;margin-bottom:clamp(4px,.9dvh,7px);letter-spacing:.1px}
+  .value{font-size:clamp(17px,2.55dvh,22px);font-weight:700;color:#2e2e2e;letter-spacing:-.5px;line-height:1.18}
+  hr{border:0;border-top:1px solid #e3e3dd;margin:0 16px}
+  .spacer{flex:1;min-height:8px}
+
+  .rule{height:1px;background:#e4e4de;margin:14px 22px 0;flex:0 0 auto}
+
+  .bottom{
+    display:flex;gap:12px;align-items:flex-start;flex:0 0 auto;
+    background:#fff;padding:14px 22px calc(env(safe-area-inset-bottom) + 14px);
+  }
+  .qr-box{
+    background:#fff;padding:6px;border-radius:3px;flex:0 0 auto;
+    width:clamp(112px,22.5dvh,200px);height:clamp(112px,22.5dvh,200px);
+    box-shadow:0 0 0 1px #ececE6,0 2px 6px rgba(0,0,0,.06);
+  }
+  #qrCanvas{width:100%;height:100%;display:block}
+  .right{flex:1;min-width:0;padding-top:2px}
+  .badge{
+    display:inline-block;padding:4px 9px;border-radius:3px;
+    margin-bottom:clamp(7px,1.5dvh,13px);
+    background:linear-gradient(180deg,#8ac94f,#71b838);
+    font-size:clamp(11px,1.55dvh,12.5px);font-weight:600;color:#23361a;
+  }
+  .value-sm{
+    font-size:clamp(11px,1.7dvh,13.5px);font-weight:700;color:#2e2e2e;
+    letter-spacing:-.3px;margin-bottom:clamp(6px,1.3dvh,12px);
+  }
+  .right .label{margin-bottom:4px;font-size:clamp(10.5px,1.45dvh,12px)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="app">
+    <header class="topbar">
+      <button class="back" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="title">Special Ticket</div>
+      <button class="details">Show Details</button>
+    </header>
+
+    <main class="body">
+      <section class="card" id="card">
+        <div class="card-head">
+          <span id="clock">00:00:00</span>
+          <span id="day">Day</span>
+        </div>
+
+        <div class="info">
+          <div class="field">
+            <div class="label">Passengers</div>
+            <div class="value">1 x Adult</div>
+          </div>
+          <hr>
+          <div class="field">
+            <div class="label">Ticket name</div>
+            <div class="value">1 extra zone</div>
+          </div>
+          <hr>
+          <div class="field">
+            <div class="label">Valid for boarding until</div>
+            <div class="value" id="until">--. --- ----, --:--:--</div>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+      </section>
+
+      <div class="rule"></div>
+
+      <div class="bottom">
+        <div class="qr-box"><canvas id="qrCanvas"></canvas></div>
+        <div class="right">
+          <div class="badge">Valid area</div>
+          <div class="label">Valid from</div>
+          <div class="value-sm" id="from">--. --- ----, --:--:--</div>
+          <div class="label">Ticket number</div>
+          <div class="value-sm">1026534441-0</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+  /* ---------- фон: частые тонкие извивы, как на образце ---------- */
+  function rnd(a,b){ return a + Math.random()*(b-a); }
+
+  function buildPattern(){
+    var W = 140, H = 140, step = 7.2, amp = 2.6, out = "", y, x, d, len, dy, drift;
+
+    for (y = step * 0.5; y < H; y += step){
+      d = "M-12 " + y.toFixed(1);
+      x = -12;
+      drift = rnd(-0.1, 0.1);
+      while (x < W + 12){
+        len = rnd(9, 19);
+        dy = drift * len;
+        d += " c " + (len*0.3).toFixed(1) + " " + rnd(-amp, amp).toFixed(2) + " " +
+                     (len*0.7).toFixed(1) + " " + (rnd(-amp, amp) + dy).toFixed(2) + " " +
+                     len.toFixed(1) + " " + dy.toFixed(2);
+        x += len;
+      }
+      out += "<path d='" + d + "'/>";
+    }
+
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + H + "'>" +
+              "<g fill='none' stroke='#dcdcd6' stroke-width='.85' stroke-opacity='.95' " +
+              "stroke-linecap='round'>" + out + "</g></svg>";
+
+    var el = document.getElementById("card");
+    el.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+    el.style.backgroundSize = W + "px " + H + "px";
+  }
+  /* ------------------------------------------------------------- */
+
+  var QRCode;
+  var CDN = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+
+  function loadLib(){
+    try{
+      var cached = localStorage.getItem("qrlib");
+      if (cached){ window.eval(cached); }
+    }catch(e){}
+    if (typeof QRCode !== "undefined") return;
+    fetch(CDN).then(function(r){ return r.text(); }).then(function(src){
+      window.eval(src);
+      try{ localStorage.setItem("qrlib", src); }catch(e){}
+    }).catch(function(){});
+  }
+
+  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var p2 = function(n){ return String(n).padStart(2,"0"); };
+  var fmt = function(d){
+    return p2(d.getDate())+". "+MONTHS[d.getMonth()]+" "+d.getFullYear()+", "+
+           p2(d.getHours())+":"+p2(d.getMinutes())+":"+p2(d.getSeconds());
+  };
+
+  var clockEl = document.getElementById("clock");
+  var dayEl   = document.getElementById("day");
+  var untilEl = document.getElementById("until");
+  var fromEl  = document.getElementById("from");
+  var qrCanvas = document.getElementById("qrCanvas");
+  var ctx = qrCanvas.getContext("2d", {alpha:false});
+
+  function fitCanvas(){
+    var r = qrCanvas.getBoundingClientRect();
+    var d = Math.min(2, window.devicePixelRatio || 1);
+    qrCanvas.width  = Math.max(120, Math.round(r.width * d));
+    qrCanvas.height = Math.max(120, Math.round(r.height * d));
+  }
+
+  var untilDate = null, fromDate = null;
+
+  function renderWindow(){
+    untilEl.textContent = fmt(untilDate);
+    fromEl.textContent  = fmt(fromDate);
+  }
+  function resetWindow(){
+    var now = Date.now();
+    fromDate  = new Date(now);
+    untilDate = new Date(now + 2*60*60*1000);
+    renderWindow();
+  }
+
+  function tick(){
+    var now = new Date();
+    clockEl.textContent = p2(now.getHours())+":"+p2(now.getMinutes())+":"+p2(now.getSeconds());
+    dayEl.textContent   = DAYS[now.getDay()];
+    if (now.getTime() >= untilDate.getTime()) resetWindow();
+  }
+
+  var busy = false;
+  function drawQR(){
+    if (typeof QRCode === "undefined" || busy) return;
+    busy = true;
+    var t = Date.now();
+    var b = new Uint8Array(96); crypto.getRandomValues(b);
+    var nonce = Array.prototype.map.call(b, function(x){ return x.toString(16).padStart(2,"0"); }).join("");
+    var payload = "SVV-TICKET|1026534441-0|"+Math.floor(t/1000)+"|"+nonce;
+
+    var tmp = document.createElement("div");
+    new QRCode(tmp, {
+      text: payload, width: qrCanvas.width, height: qrCanvas.height,
+      colorDark: "#0d0d0d", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H
+    });
+    var src = tmp.querySelector("canvas");
+    if (src){
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, qrCanvas.width, qrCanvas.height);
+      ctx.drawImage(src, 0, 0, qrCanvas.width, qrCanvas.height);
+    }
+    tmp.innerHTML = "";
+    busy = false;
+  }
+
+  resetWindow();
+  tick();
+  loadLib();
+  fitCanvas();
+  window.addEventListener("resize", fitCanvas);
+  window.addEventListener("orientationchange", function(){ setTimeout(fitCanvas, 250); });
+  setInterval(tick, 200);
+  setInterval(drawQR, 1000);
+  setTimeout(function(){ fitCanvas(); drawQR(); }, 600);
+</script>
+</body>
+</html>
