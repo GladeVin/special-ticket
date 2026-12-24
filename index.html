@@ -58,31 +58,59 @@
     padding:10px;margin:0 22px;overflow:hidden;
   }
   .card-head{
-    display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;
-    height:clamp(42px,6.4dvh,58px);padding:0 14px;border-radius:3px;margin:0px 10px 0; transform: translateY(10px);
+    .card-head {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+
+    height: clamp(42px,6.4dvh,58px);
+    padding: 0 14px;
+    border-radius: 3px;
+    margin: 20px 10px 0;
+
     background: linear-gradient(
-    270deg,
-    #d6efb7,
-    #c4e7a1,
-    #a9d47f,
-    #c4e7a1,
-    #d6efb7
-);
+        90deg,
+        #a9d47f,
+        #c4e7a1,
+        #a9d47f
+    );
+}
+   .card-head::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.45),
+        transparent
+    );
+
+    animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 150%;
+    }
+}
 background-size: 400% 400%;
 animation: gradientMove 8s ease infinite;
   }
- @keyframes gradientMove {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
-  .card-head span{font-size:clamp(18px,2.9dvh,25px);font-weight:700;color:#2b2b2b;letter-spacing:-.6px}
+
+  .card-head span{font-size:clamp(18px,2.9dvh,25px);font-weight:700;color:#2b2b2b;position: relative;z-index: 1;letter-spacing:-.6px}
 
   .info{
     background:#fff;border-radius:3px;margin:10px;flex:0 0 auto;min-height:430px;
