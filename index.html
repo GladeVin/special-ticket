@@ -45,7 +45,7 @@
   .details{border:0;background:none;font-family:inherit;font-size:clamp(12px,1.75dvh,13.5px);
            font-weight:600;color:#3b3b3b;padding:0;cursor:pointer;white-space:nowrap}
 
-  .body{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff;padding-top:12px}
+  .body{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff;padding-top:0px}
 
   /* фон билета: очень частые тонкие светлые извивы */
   .card{
@@ -55,7 +55,7 @@
     background-position:center;
     background-repeat:no-repeat;
     border-radius:3px;flex:1;min-height:0;display:flex;flex-direction:column;
-    padding:10px;margin:0 22px;overflow:hidden;
+    padding:10px;margin:0;overflow:hidden;
   }
     .card-head {
     position: relative;
@@ -100,7 +100,7 @@
 
     filter: blur(7px);
     transform: skewX(-18deg);
-    animation: lightSweep 4s ease-in-out infinite;
+    animation: lightSweep 2.8s linear infinite;
 }
 
 @keyframes lightSweep {
@@ -122,7 +122,7 @@
     letter-spacing: -.6px;
 }
   .info{
-    background:#fff;border-radius:3px;margin:10px;flex:0 0 auto;min-height:430px;
+    background:#fff;border-radius:3px;margin:0 10px 10px;flex:0 0 auto;min-height:430px;
     box-shadow:0 0 0 1px #ececE6;overflow:hidden;
   }
   .field{padding:clamp(9px,1.8dvh,15px) 16px clamp(10px,2dvh,17px)}
@@ -131,8 +131,8 @@
   hr{border:0;border-top:1px solid #e3e3dd;margin:0 16px}
   .spacer{flex:1;min-height:8px}
 
-  .rule{height:1px;background:#e4e4de;margin:14px 22px 0;flex:0 0 auto}
-
+  .rule{height:1px;background:#e4e4de;margin:0 22px;flex:0 0 auto}
+ 
   .bottom{
     display:flex;gap:12px;align-items:flex-start;flex:0 0 auto;
     background:#fff;padding:14px 22px calc(env(safe-area-inset-bottom) + 14px);
