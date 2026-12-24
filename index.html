@@ -57,7 +57,6 @@
     border-radius:3px;flex:1;min-height:0;display:flex;flex-direction:column;
     padding:10px;margin:0 22px;overflow:hidden;
   }
-  .card-head{
     .card-head {
     position: relative;
     overflow: hidden;
@@ -74,12 +73,14 @@
 
     background: linear-gradient(
         90deg,
-        #a9d47f,
+        #d6efb7,
         #c4e7a1,
         #a9d47f
     );
 }
-   .card-head::before {
+
+/* Световой перелив */
+.card-head::before {
     content: "";
     position: absolute;
     top: 0;
@@ -90,13 +91,14 @@
     background: linear-gradient(
         90deg,
         transparent,
-        rgba(255,255,255,0.45),
+        rgba(255,255,255,0.55),
         transparent
     );
 
     animation: shine 3s ease-in-out infinite;
 }
 
+/* Движение света */
 @keyframes shine {
     0% {
         left: -100%;
@@ -106,12 +108,16 @@
         left: 150%;
     }
 }
-background-size: 400% 400%;
-animation: gradientMove 8s ease infinite;
-  }
 
-  .card-head span{font-size:clamp(18px,2.9dvh,25px);font-weight:700;color:#2b2b2b;position: relative;z-index: 1;letter-spacing:-.6px}
+.card-head span {
+    position: relative;
+    z-index: 1;
 
+    font-size: clamp(18px,2.9dvh,25px);
+    font-weight: 700;
+    color: #2b2b2b;
+    letter-spacing: -.6px;
+}
   .info{
     background:#fff;border-radius:3px;margin:10px;flex:0 0 auto;min-height:430px;
     box-shadow:0 0 0 1px #ececE6;overflow:hidden;
