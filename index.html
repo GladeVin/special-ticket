@@ -60,8 +60,28 @@
   .card-head{
     display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;
     height:clamp(42px,6.4dvh,58px);padding:0 14px;border-radius:3px;margin:0px 10px 0; transform: translateY(10px);
-    background:linear-gradient(90deg,#d6efb7 0%,#c4e7a1 38%,#a9d47f 100%);
+    background: linear-gradient(
+    270deg,
+    #d6efb7,
+    #c4e7a1,
+    #a9d47f,
+    #c4e7a1,
+    #d6efb7
+);
+background-size: 400% 400%;
+animation: gradientMove 8s ease infinite;
   }
+ @keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
   .card-head span{font-size:clamp(18px,2.9dvh,25px);font-weight:700;color:#2b2b2b;letter-spacing:-.6px}
 
   .info{
