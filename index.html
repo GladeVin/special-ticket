@@ -155,6 +155,26 @@
     letter-spacing:-.3px;margin-bottom:clamp(6px,1.3dvh,12px);
   }
   .right .label{margin-bottom:4px;font-size:clamp(10.5px,1.45dvh,12px)}
+ /* МОБИЛЬНАЯ ВЕРСИЯ */
+@media (max-width: 519px) {
+
+    /* Белое поле */
+    .info {
+        min-height: 380px;
+    }
+
+    /* QR-код */
+    .qr-box {
+        width: 46vw;
+        height: 46vw;
+    }
+
+    /* Нижний блок */
+    .bottom {
+        padding-bottom: calc(env(safe-area-inset-bottom) + 8px);
+    }
+
+}
 </style>
 </head>
 <body>
