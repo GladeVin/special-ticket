@@ -157,6 +157,37 @@
   .right .label{margin-bottom:4px;font-size:clamp(10.5px,1.45dvh,12px)}
  /* МОБИЛЬНАЯ ВЕРСИЯ */
 @media (max-width: 519px) {
+  /* 1. Текст в информационном блоке */
+    .info .label {
+        font-size: 13px;
+    }
+
+    .info .value {
+        font-size: 22px;
+        line-height: 1.2;
+    }
+
+    /* 2. Нижняя информация */
+    .right .label {
+        font-size: 12px;
+    }
+
+    .value-sm {
+        font-size: 15px;
+        line-height: 1.25;
+    }
+
+    /* 3. Одинаковые внутренние отступы */
+    .info .field {
+        padding: 14px 16px;
+    }
+
+    /* 4. Разделители */
+    .info hr {
+        margin: 0 16px;
+    }
+
+}
 
     /* Белое поле */
     .info {
@@ -165,8 +196,8 @@
 
     /* QR-код */
     .qr-box {
-        width: 46vw;
-        height: 46vw;
+        width: 36vw;
+        height: 36vw;
     }
 
     /* Нижний блок */
